@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7657f6">
+  <title>Tabunganku! - Nabung Jadi Seru</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-blob blob-one"></div>
+<div class="bg-blob blob-two"></div>
+
+<!-- LOGIN -->
+<main class="auth-wrap" id="authScreen">
+  <section class="auth-card">
+
+    <div class="brand">
+      <span class="brand-icon">🐷</span>
+      <span>tabung<span class="brand-pop">anku!</span></span>
+    </div>
+
+    <div class="auth-art">💸</div>
+
+    <p class="eyebrow">SEDIKIT DEMI SEDIKIT</p>
+    <h1 id="authTitle">Yuk, mulai nabung!</h1>
+    <p class="muted" id="authSubtitle">
+      Masuk ke markas tabunganmu atau bikin akun baru.
+    </p>
+
+    <form id="authForm">
+      <label>
+        Nama pengguna
+        <input id="username" autocomplete="username"
+          placeholder="Contoh: sihemat123"
+          required minlength="3">
+      </label>
+
+      <label>
+        Kata sandi
+        <input id="password" type="password"
+          autocomplete="current-password"
+          placeholder="Minimal 4 karakter"
+          required minlength="4">
+      </label>
+
+      <button class="btn primary full" id="authSubmit" type="submit">
+        Masuk ke akun 🚀
+      </button>
+    </form>
+
+    <p class="switch-auth" id="authSwitch">
+      Belum punya akun?
+      <button type="button" class="text-btn" id="toggleAuth">
+        Bikin akun baru
+      </button>
+    </p>
+
+    <p class="tiny-note">
+      Data disimpan di browser perangkat ini.
+    </p>
+
+    <div class="auth-error" id="authError"></div>
+
+  </section>
+</main>
+
+<!-- APLIKASI -->
+<div class="app hidden" id="appScreen">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <span class="brand-icon">🐷</span>
+      <span>tabung<span class="brand-pop">anku!</span></span>
+    </div>
+
+    <div class="side-label">MENU UTAMA</div>
+
+    <button class="nav-btn active" data-view="dashboard">
+      🏠 <span>Beranda</span>
+    </button>
+
+    <button class="nav-btn" data-view="goals">
+      🎯 <span>Target tabungan</span>
+    </button>
+
+    <button class="nav-btn" data-view="history">
+      📜 <span>Riwayat</span>
+    </button>
+
+    <div class="sidebar-bottom">
+      <div class="mini-mascot">🐸</div>
+      <strong>Semangat terus!</strong>
+      <small>Dompet tipis, impian tebal.</small>
+      <button class="btn logout-btn" id="logoutBtn">
+        Keluar ↗
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- KONTEN -->
+  <section class="main-area">
+
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">MARKAS TABUNGAN</span>
+        <h2 id="greeting">Halo, pejuang cuan! 👋</h2>
+      </div>
+
+      <div class="profile-pill">
+        <span class="avatar" id="avatar">😎</span>
+        <span id="profileName">Pengguna</span>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="view" id="dashboardView">
+
+      <div class="hero-card">
+
+        <div class="hero-copy">
+          <span class="hero-tag">✨ MISI HARI INI</span>
+
+          <h1>
+            Pelan-pelan aja,<br>
+            <span>yang penting konsisten!</span>
+          </h1>
+
+          <p>
+            Setiap rupiah punya kekuatan.
+            Bahkan recehan bisa jadi legenda.
+          </p>
+
+          <button class="btn white-btn" id="heroAddBtn">
+            + Isi tabungan
+          </button>
+        </div>
+
+        <div class="hero-emoji">
+          🪙
+          <span>⭐</span>
+          <i>✨</i>
+        </div>
+
+        <div class="hero-decoration">✦</div>
+      </div>
+
+      <!-- STATISTIK -->
+      <div class="stats-grid">
+
+        <article class="stat-card purple">
+          <div class="stat-top">
+            <span>Total tabungan</span>
+            <span>💰</span>
+          </div>
+          <strong id="totalSaved">Rp0</strong>
+          <small>Uang yang berhasil dikumpulkan</small>
+        </article>
+
+        <article class="stat-card yellow">
+          <div class="stat-top">
+            <span>Target aktif</span>
+            <span>🎯</span>
+          </div>
+          <strong id="activeGoals">0</strong>
+          <small>Impian yang sedang dikejar</small>
+        </article>
+
+        <article class="stat-card mint">
+          <div class="stat-top">
+            <span>Sudah tercapai</span>
+            <span>🏆</span>
+          </div>
+          <strong id="completedGoals">0</strong>
+          <small>Target yang berhasil ditaklukkan</small>
+        </article>
+
+      </div>
+
+      <!-- TARGET -->
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">AYO KEJAR IMPIAN</span>
+          <h2>Target tabunganmu 🚀</h2>
+        </div>
+
+        <button class="btn primary" id="addGoalBtn">
+          ＋ Target baru
+        </button>
+      </div>
+
+      <div class="goal-grid" id="dashboardGoals"></div>
+
+      <div class="empty-state hidden" id="emptyDashboard">
+        <div>🪴</div>
+        <h3>Belum ada target nih!</h3>
+        <p>
+          Bikin target pertama, misalnya beli sepeda,
+          headset, atau aquarium baru.
+        </p>
+        <button class="btn primary" id="emptyAddBtn">
+          Bikin target pertama
+        </button>
+      </div>
+
+      <div class="quote-card">
+        <span>💡</span>
+        <p id="dailyQuote"></p>
+        <b>— Kura-kura bijak</b>
+      </div>
+
+    </section>
+
+    <!-- SEMUA TARGET -->
+    <section class="view hidden" id="goalsView">
+
+      <div class="section-heading page-heading">
+        <div>
+          <span class="eyebrow">SEMUA IMPIANMU</span>
+          <h2>Target tabungan 🎯</h2>
+          <p class="muted">
+            Bikin target sebanyak yang kamu mau!
+          </p>
+        </div>
+
+        <button class="btn primary" id="addGoalBtn2">
+          ＋ Target baru
+        </button>
+      </div>
+
+      <div class="goal-grid" id="allGoals"></div>
+
+      <div class="empty-state hidden" id="emptyGoals">
+        <div>🧃</div>
+        <h3>Masih kosong melompong</h3>
+        <p>Tambah target pertamamu sekarang!</p>
+      </div>
+
+    </section>
+
+    <!-- RIWAYAT -->
+    <section class="view hidden" id="historyView">
+
+      <div class="section-heading page-heading">
+        <div>
+          <span class="eyebrow">JEJAK PERJUANGAN</span>
+          <h2>Riwayat transaksi 📜</h2>
+          <p class="muted">
+            Semua uang masuk dan keluar tercatat di sini.
+          </p>
+        </div>
+      </div>
+
+      <div class="history-card">
+
+        <div class="history-head">
+          <strong>Aktivitas terbaru</strong>
+          <span id="historyCount">0 transaksi</span>
+        </div>
+
+        <div id="historyList"></div>
+
+        <div class="empty-history hidden" id="emptyHistory">
+          Belum ada transaksi. Saatnya mulai menabung! 🐣
+        </div>
+
+      </div>
+
+    </section>
+
+  </section>
+</div>
+
+<!-- MODAL TARGET BARU -->
+<div class="modal-backdrop hidden" id="goalModal">
+
+  <form class="modal" id="goalForm">
+
+    <button type="button" class="modal-close"
+      data-close="goalModal">×</button>
+
+    <span class="modal-emoji">🎯</span>
+    <span class="eyebrow">TARGET BARU</span>
+    <h2>Mau nabung buat apa?</h2>
+
+    <label>
+      Nama target
+      <input id="goalName" maxlength="32"
+        placeholder="Contoh: Sepeda impian" required>
+    </label>
+
+    <label>
+      Jumlah target (Rp)
+      <input id="goalTarget" type="number"
+        min="1" step="1" placeholder="500000" required>
+    </label>
+
+    <label>
+      Pilih ikon
+      <select id="goalIcon">
+        <option>🚲</option>
+        <option>🎧</option>
+        <option>🐟</option>
+        <option>🎮</option>
+        <option>📱</option>
+        <option>💻</option>
+        <option>👟</option>
+        <option>🎁</option>
+        <option>✈️</option>
+        <option>🏆</option>
+        <option>🧸</option>
+        <option>💖</option>
+      </select>
+    </label>
+
+    <button class="btn primary full" type="submit">
+      Simpan target ✨
+    </button>
+
+  </form>
+</div>
+
+<!-- MODAL UANG -->
+<div class="modal-backdrop hidden" id="moneyModal">
+
+  <form class="modal" id="moneyForm">
+
+    <button type="button" class="modal-close"
+      data-close="moneyModal">×</button>
+
+    <span class="modal-emoji" id="moneyEmoji">🪙</span>
+    <span class="eyebrow">KELOLA TABUNGAN</span>
+
+    <h2 id="moneyTitle">Tambah uang</h2>
+
+    <p class="muted" id="moneyGoalLabel"></p>
+
+    <label>
+      Nominal (Rp)
+      <input id="moneyAmount" type="number"
+        min="1" step="1" placeholder="10000" required>
+    </label>
+
+    <label>
+      Catatan (opsional)
+      <input id="moneyNote" maxlength="60"
+        placeholder="Uang jajan disisihkan">
+    </label>
+
+    <button class="btn primary full"
+      type="submit" id="moneySubmit">
+      Gas, simpan! 🚀
+    </button>
+
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
